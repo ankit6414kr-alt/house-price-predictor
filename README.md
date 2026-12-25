@@ -37,6 +37,20 @@ py -m src.train
 The first run requires internet access because scikit-learn downloads the dataset.
 The download is cached locally for later runs.
 
+## Results
+
+Random forest was selected using cross-validation on the training data.
+The test set was not used to choose the model.
+
+| Metric | Value |
+| --- | --- |
+| Cross-validation RMSE | 0.510 (about $51,000) |
+| Test RMSE | 0.504 (about $50,400) |
+| Test R² | 0.806 |
+
+The model is trained on 1990 California census data, so its estimates do not
+reflect current house prices.
+
 ## Test
 
 ```powershell
