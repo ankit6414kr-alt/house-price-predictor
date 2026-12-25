@@ -9,7 +9,7 @@ values from census data.
 - Splits the data into training and test sets.
 - Trains and compares a linear regression model and a random forest model.
 - Saves the better model to `models/house_price_model.joblib`.
-- Provides a command-line interface for predicting a house value.
+- Provides a command-line interface and a Flask web app for predictions.
 
 ## Setup
 
@@ -71,10 +71,26 @@ The input fields are:
 
 The prediction is shown in U.S. dollars.
 
+## Run the web app
+
+After training:
+
+```powershell
+py -m flask --app app run
+```
+
+Open `http://127.0.0.1:5000` in a browser. The frontend sends requests to the
+Flask `/api/predict` endpoint.
+
+The API accepts a JSON object containing `med_inc`, `house_age`, `ave_rooms`,
+`ave_bedrms`, `population`, `ave_occupancy`, `latitude`, and `longitude`.
+
 ## Project files
 
 - `src/data.py`: loads and splits the dataset.
 - `src/train.py`: trains, evaluates, compares, and saves models.
 - `src/predict.py`: loads the saved model and predicts one house value.
+- `app.py`: Flask backend and API endpoint.
+- `templates/` and `static/`: browser frontend.
 - `tests/test_pipeline.py`: checks the model-building and evaluation functions.
 

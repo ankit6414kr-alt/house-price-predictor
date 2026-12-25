@@ -20,9 +20,25 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def build_feature_row(args: argparse.Namespace, feature_names: list[str]) -> pd.DataFrame:
-    """Convert CLI arguments into a model-ready row."""
-    values: Dict[str, float] = {
+def build_feature_row(values: Dict[str, float], feature_names: list[str]) -> pd.DataFrame:
+    """Convert a dictionary of dataset feature names into a model-ready row."""
+    missing = [name for name in feature_names if name not in values]
+    if missing:
+        raise ValueError(f"Model expects unknown features: {missing}")
+    return pd.DataFrame([[values[name] for name in feature_names]], columns=feature_names)
+
+
+def predict_house(values: Dict[str, float], model_path: Path) -> float:
+    """Load a model and return a predicted dollar value."""
+    bundle = joblib.load(model_path)
+    features = build_feature_row(values, bundle["feature_names"])
+    predicted_units = float(bundle["model"].predict(features)[0])
+    return predicted_units * 100_000
+
+
+def cli_values(args: argparse.Namespace) -> Dict[str, float]:
+    """Map CLI argument names to dataset feature names."""
+    return {
         "MedInc": args.med_inc,
         "HouseAge": args.house_age,
         "AveRooms": args.ave_rooms,
@@ -32,18 +48,11 @@ def build_feature_row(args: argparse.Namespace, feature_names: list[str]) -> pd.
         "Latitude": args.latitude,
         "Longitude": args.longitude,
     }
-    missing = [name for name in feature_names if name not in values]
-    if missing:
-        raise ValueError(f"Model expects unknown features: {missing}")
-    return pd.DataFrame([[values[name] for name in feature_names]], columns=feature_names)
 
 
 def main() -> None:
     args = parse_args()
-    bundle = joblib.load(args.model)
-    features = build_feature_row(args, bundle["feature_names"])
-    predicted_units = float(bundle["model"].predict(features)[0])
-    predicted_dollars = predicted_units * 100_000
+    predicted_dollars = predict_house(cli_values(args), args.model)
     print(f"Predicted median house value: ${predicted_dollars:,.0f}")
 
 

@@ -51,7 +51,17 @@ def test_build_feature_row_uses_dataset_feature_names():
         "Longitude",
     ]
 
-    row = build_feature_row(args, feature_names)
+    values = {
+        "MedInc": args.med_inc,
+        "HouseAge": args.house_age,
+        "AveRooms": args.ave_rooms,
+        "AveBedrms": args.ave_bedrms,
+        "Population": args.population,
+        "AveOccup": args.ave_occupancy,
+        "Latitude": args.latitude,
+        "Longitude": args.longitude,
+    }
+    row = build_feature_row(values, feature_names)
 
     assert row.columns.tolist() == feature_names
     assert row.iloc[0]["AveOccup"] == 3
