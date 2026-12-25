@@ -1,0 +1,58 @@
+import argparse
+
+import numpy as np
+from sklearn.datasets import make_regression
+
+from src.predict import build_feature_row
+from src.train import build_model, evaluate_model
+
+
+def test_build_model_returns_supported_models():
+    assert build_model("linear") is not None
+    assert build_model("random_forest") is not None
+
+
+def test_evaluate_model_returns_all_metrics():
+    features, target = make_regression(
+        n_samples=100,
+        n_features=4,
+        noise=0.1,
+        random_state=42,
+    )
+    model = build_model("linear")
+    model.fit(features, target)
+
+    metrics = evaluate_model(model, features, target)
+
+    assert set(metrics) == {"rmse", "mae", "r2"}
+    assert all(np.isfinite(value) for value in metrics.values())
+    assert metrics["r2"] > 0.9
+
+
+def test_build_feature_row_uses_dataset_feature_names():
+    args = argparse.Namespace(
+        med_inc=5.5,
+        house_age=30,
+        ave_rooms=6,
+        ave_bedrms=1,
+        population=1500,
+        ave_occupancy=3,
+        latitude=34,
+        longitude=-118,
+    )
+    feature_names = [
+        "MedInc",
+        "HouseAge",
+        "AveRooms",
+        "AveBedrms",
+        "Population",
+        "AveOccup",
+        "Latitude",
+        "Longitude",
+    ]
+
+    row = build_feature_row(args, feature_names)
+
+    assert row.columns.tolist() == feature_names
+    assert row.iloc[0]["AveOccup"] == 3
+
