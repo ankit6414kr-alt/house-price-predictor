@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.datasets import make_regression
 
 from src.predict import build_feature_row
-from src.train import build_model, evaluate_model
+from src.train import build_model, evaluate_model, train_and_compare
 
 
 def test_build_model_returns_supported_models():
@@ -65,4 +65,19 @@ def test_build_feature_row_uses_dataset_feature_names():
 
     assert row.columns.tolist() == feature_names
     assert row.iloc[0]["AveOccup"] == 3
+
+
+def test_train_and_compare_uses_cross_validation_results():
+    features, target = make_regression(
+        n_samples=100,
+        n_features=4,
+        noise=0.1,
+        random_state=42,
+    )
+
+    model, results = train_and_compare(features, target)
+
+    assert model is not None
+    assert set(results) == {"linear", "random_forest"}
+    assert all("cv_rmse" in metrics for metrics in results.values())
 

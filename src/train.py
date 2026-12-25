@@ -6,6 +6,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import RegressorMixin
+from sklearn.model_selection import cross_val_score
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
@@ -50,19 +51,30 @@ def train_and_compare(
     features: pd.DataFrame,
     target: pd.Series,
 ) -> Tuple[RegressorMixin, Dict[str, Dict[str, float]]]:
-    """Train both models and return the model with the lowest RMSE."""
+    """Select the model with cross-validation and evaluate it on a test set."""
     train_x, test_x, train_y, test_y = split_housing_data(features, target)
     results: Dict[str, Dict[str, float]] = {}
-    trained_models: Dict[str, RegressorMixin] = {}
 
     for name in ("linear", "random_forest"):
         model = build_model(name)
-        model.fit(train_x, train_y)
-        trained_models[name] = model
-        results[name] = evaluate_model(model, test_x, test_y)
+        cv_scores = cross_val_score(
+            model,
+            train_x,
+            train_y,
+            cv=5,
+            scoring="neg_root_mean_squared_error",
+            n_jobs=-1,
+        )
+        results[name] = {
+            "cv_rmse": float(-cv_scores.mean()),
+            "cv_std": float(cv_scores.std()),
+        }
 
-    best_name = min(results, key=lambda name: results[name]["rmse"])
-    return trained_models[best_name], results
+    best_name = min(results, key=lambda name: results[name]["cv_rmse"])
+    best_model = build_model(best_name)
+    best_model.fit(train_x, train_y)
+    results[best_name].update(evaluate_model(best_model, test_x, test_y))
+    return best_model, results
 
 
 def save_model(model: RegressorMixin, feature_names: list[str], output_path: Path) -> None:
@@ -95,12 +107,17 @@ def main() -> None:
     model, results = train_and_compare(features, target)
     save_model(model, list(features.columns), args.output)
 
-    print("Test-set results:")
+    print("Cross-validation and test-set results:")
     for name, metrics in results.items():
         print(
-            f"  {name}: RMSE={metrics['rmse']:.3f}, "
-            f"MAE={metrics['mae']:.3f}, R2={metrics['r2']:.3f}"
+            f"  {name}: CV RMSE={metrics['cv_rmse']:.3f} "
+            f"(+/- {metrics['cv_std']:.3f})"
         )
+        if "rmse" in metrics:
+            print(
+                f"    Test: RMSE={metrics['rmse']:.3f}, "
+                f"MAE={metrics['mae']:.3f}, R2={metrics['r2']:.3f}"
+            )
     print(f"\nSaved the best model to {args.output}")
 
 

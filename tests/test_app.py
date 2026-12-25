@@ -1,3 +1,5 @@
+import pytest
+
 from app import app, parse_request_values
 
 
@@ -35,3 +37,38 @@ def test_frontend_page_loads():
 
     assert response.status_code == 200
     assert b"Estimate a California house value" in response.data
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
+def test_parse_request_values_rejects_non_finite_numbers(value):
+    payload = {
+        "med_inc": value,
+        "house_age": "30",
+        "ave_rooms": "6",
+        "ave_bedrms": "1",
+        "population": "1500",
+        "ave_occupancy": "3",
+        "latitude": "34",
+        "longitude": "-118",
+    }
+
+    with pytest.raises(ValueError, match="finite number"):
+        parse_request_values(payload)
+
+
+@pytest.mark.parametrize("field", ["ave_rooms", "ave_bedrms", "ave_occupancy"])
+def test_parse_request_values_rejects_non_positive_household_values(field):
+    payload = {
+        "med_inc": "5.5",
+        "house_age": "30",
+        "ave_rooms": "6",
+        "ave_bedrms": "1",
+        "population": "1500",
+        "ave_occupancy": "3",
+        "latitude": "34",
+        "longitude": "-118",
+    }
+    payload[field] = "-5"
+
+    with pytest.raises(ValueError, match="above 0"):
+        parse_request_values(payload)

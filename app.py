@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 from typing import Any, Dict
 
@@ -38,6 +39,8 @@ def parse_request_values(payload: Dict[str, Any]) -> Dict[str, float]:
             values[feature_name] = float(raw_value)
         except (TypeError, ValueError):
             raise ValueError(f"{request_name} must be a number") from None
+        if not math.isfinite(values[feature_name]):
+            raise ValueError(f"{request_name} must be a finite number")
 
     if values["Latitude"] < -90 or values["Latitude"] > 90:
         raise ValueError("latitude must be between -90 and 90")
@@ -45,6 +48,13 @@ def parse_request_values(payload: Dict[str, Any]) -> Dict[str, float]:
         raise ValueError("longitude must be between -180 and 180")
     if values["Population"] < 0:
         raise ValueError("population cannot be negative")
+    for feature_name, request_name in (
+        ("AveRooms", "ave_rooms"),
+        ("AveBedrms", "ave_bedrms"),
+        ("AveOccup", "ave_occupancy"),
+    ):
+        if values[feature_name] <= 0:
+            raise ValueError(f"{request_name} must be above 0")
 
     return values
 
@@ -80,4 +90,4 @@ def api_predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
