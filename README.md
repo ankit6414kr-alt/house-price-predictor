@@ -7,7 +7,8 @@ values from census data.
 
 - Downloads the California housing dataset through scikit-learn.
 - Splits the data into training and test sets.
-- Trains and compares a linear regression model and a random forest model.
+- Uses 5-fold cross-validation to compare linear regression and random forest.
+- Evaluates the selected model on a separate test set.
 - Saves the better model to `models/house_price_model.joblib`.
 - Provides a command-line interface and a Flask web app for predictions.
 
