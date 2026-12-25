@@ -5,7 +5,7 @@ const errorMessage = document.querySelector("#error");
 const submitButton = document.querySelector("#submit-button");
 
 form.addEventListener("submit", async (event) => {
-  event.preventEvent();
+  event.preventDefault();
   result.hidden = true;
   errorMessage.hidden = true;
   submitButton.disabled = true;
@@ -29,6 +29,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     predictionValue.textContent = data.formatted_prediction;
+    result.classList.remove("result-error");
     result.hidden = false;
   } catch (error) {
     errorMessage.textContent = error.message;

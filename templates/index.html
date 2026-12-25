@@ -12,11 +12,37 @@
         <p class="eyebrow">Machine learning web app</p>
         <h1>Estimate a California house value</h1>
         <p class="intro">
-          Enter census-block details to get an estimated median house value.
+          Enter census-block details to estimate the median value of a house
+          in California.
         </p>
       </section>
 
+      <section class="summary-grid" aria-label="Project summary">
+        <article>
+          <span class="summary-number">8</span>
+          <h2>Input features</h2>
+          <p>Income, house age, rooms, bedrooms, population, occupancy, and location.</p>
+        </article>
+        <article>
+          <span class="summary-number">2</span>
+          <h2>Models compared</h2>
+          <p>Linear regression and random forest are tested before the best model is saved.</p>
+        </article>
+        <article>
+          <span class="summary-number">1</span>
+          <h2>Instant estimate</h2>
+          <p>The Flask API sends your values to the trained model and returns a dollar estimate.</p>
+        </article>
+      </section>
+
       <section class="card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">House details</p>
+            <h2>Build your estimate</h2>
+          </div>
+          <p>Use realistic census-block values for a more useful prediction.</p>
+        </div>
         <form id="prediction-form">
           <div class="form-grid">
             <label>
@@ -61,12 +87,15 @@
             </label>
           </div>
 
-          <button id="submit-button" type="submit">Predict house value</button>
+          <button id="submit-button" type="submit">
+            <span>Predict house value</span>
+          </button>
         </form>
 
         <div id="result" class="result" role="status" aria-live="polite" hidden>
           <span>Estimated median value</span>
           <strong id="prediction-value"></strong>
+          <small>Estimate based on the trained California housing model</small>
         </div>
         <p id="error" class="error" role="alert" hidden></p>
       </section>
