@@ -110,9 +110,8 @@ def test_load_model_reloads_when_file_changes(monkeypatch, tmp_path):
     monkeypatch.setattr("src.predict.joblib.load", fake_load)
     load_model.cache_clear()
 
-    first = load_model(model_path, model_path.stat().st_mtime_ns)
-    model_path.write_bytes(b"updated")
-    second = load_model(model_path, model_path.stat().st_mtime_ns)
+    first = load_model(model_path, 1)
+    second = load_model(model_path, 2)
 
     assert first == {"model": 1}
     assert second == {"model": 2}

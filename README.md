@@ -3,6 +3,12 @@
 A beginner-friendly machine-learning project that predicts California median house
 values from census data.
 
+![App screenshot](screenshot.png)
+
+## Live demo
+
+[Deploy the app on Render](https://dashboard.render.com/blueprint/new?repo=https://github.com/ankit6414kr-alt/house-price-predictor)
+
 ## What it does
 
 - Downloads the California housing dataset through scikit-learn.
