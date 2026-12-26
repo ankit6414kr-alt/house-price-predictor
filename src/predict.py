@@ -1,4 +1,5 @@
 import argparse
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict
 
@@ -24,13 +25,19 @@ def build_feature_row(values: Dict[str, float], feature_names: list[str]) -> pd.
     """Convert a dictionary of dataset feature names into a model-ready row."""
     missing = [name for name in feature_names if name not in values]
     if missing:
-        raise ValueError(f"Model expects unknown features: {missing}")
+        raise ValueError(f"Missing model features: {missing}")
     return pd.DataFrame([[values[name] for name in feature_names]], columns=feature_names)
 
 
+@lru_cache(maxsize=None)
+def load_model(model_path: Path) -> Dict[str, object]:
+    """Load and cache a model bundle by path."""
+    return joblib.load(model_path)
+
+
 def predict_house(values: Dict[str, float], model_path: Path) -> float:
-    """Load a model and return a predicted dollar value."""
-    bundle = joblib.load(model_path)
+    """Use a cached model bundle and return a predicted dollar value."""
+    bundle = load_model(model_path)
     features = build_feature_row(values, bundle["feature_names"])
     predicted_units = float(bundle["model"].predict(features)[0])
     return predicted_units * 100_000

@@ -108,4 +108,5 @@ The API accepts a JSON object containing `med_inc`, `house_age`, `ave_rooms`,
 - `app.py`: Flask backend and API endpoint.
 - `templates/` and `static/`: browser frontend.
 - `tests/test_pipeline.py`: checks the model-building and evaluation functions.
+- `tests/test_app.py`: checks API validation and frontend page behavior.
 

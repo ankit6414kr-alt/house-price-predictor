@@ -3,7 +3,7 @@ import argparse
 import numpy as np
 from sklearn.datasets import make_regression
 
-from src.predict import build_feature_row
+from src.predict import build_feature_row, load_model
 from src.train import build_model, evaluate_model, train_and_compare
 
 
@@ -80,4 +80,20 @@ def test_train_and_compare_uses_cross_validation_results():
     assert model is not None
     assert set(results) == {"linear", "random_forest"}
     assert all("cv_rmse" in metrics for metrics in results.values())
+
+
+def test_load_model_caches_by_path(monkeypatch, tmp_path):
+    calls = []
+    model_path = tmp_path / "model.joblib"
+
+    def fake_load(path):
+        calls.append(path)
+        return {"model": "cached"}
+
+    monkeypatch.setattr("src.predict.joblib.load", fake_load)
+    load_model.cache_clear()
+
+    assert load_model(model_path) == {"model": "cached"}
+    assert load_model(model_path) == {"model": "cached"}
+    assert calls == [model_path]
 
