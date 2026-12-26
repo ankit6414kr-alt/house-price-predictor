@@ -28,7 +28,7 @@ def build_model(model_name: str) -> RegressorMixin:
 
     if model_name == "random_forest":
         return RandomForestRegressor(
-            n_estimators=200,
+            n_estimators=50,
             min_samples_leaf=2,
             random_state=42,
             n_jobs=-1,

@@ -50,9 +50,9 @@ The test set was not used to choose the model.
 
 | Metric | Value |
 | --- | --- |
-| Cross-validation RMSE | 0.510 (about $51,000) |
-| Test RMSE | 0.504 (about $50,400) |
-| Test R² | 0.806 |
+| Cross-validation RMSE | 0.513 (about $51,300) |
+| Test RMSE | 0.506 (about $50,600) |
+| Test R² | 0.804 |
 
 The model is trained on 1990 California census data, so its estimates do not
 reflect current house prices.
