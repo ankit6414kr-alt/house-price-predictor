@@ -41,6 +41,26 @@ def test_frontend_page_loads():
     assert b"Typical error: about" in response.data
 
 
+def test_api_predicts_with_bundled_model():
+    client = app.test_client()
+    payload = {
+        "med_inc": "5.5",
+        "house_age": "30",
+        "ave_rooms": "6",
+        "ave_bedrms": "1",
+        "population": "1500",
+        "ave_occupancy": "3",
+        "latitude": "34",
+        "longitude": "-118",
+    }
+
+    response = client.post("/api/predict", json=payload)
+
+    assert response.status_code == 200
+    prediction = response.get_json()["prediction"]
+    assert 200_000 < prediction < 300_000
+
+
 @pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
 def test_parse_request_values_rejects_non_finite_numbers(value):
     payload = {

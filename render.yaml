@@ -3,5 +3,5 @@ services:
     name: house-price-predictor
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python -m src.train
+    buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app

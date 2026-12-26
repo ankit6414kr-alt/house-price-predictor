@@ -16,6 +16,7 @@ values from census data.
 - Uses 5-fold cross-validation to compare linear regression and random forest.
 - Evaluates the selected model on a separate test set.
 - Saves the better model to `models/house_price_model.joblib`.
+- Includes the trained model so predictions work without downloading the dataset.
 - Provides a command-line interface and a Flask web app for predictions.
 
 ## Setup
@@ -42,6 +43,9 @@ py -m src.train
 
 The first run requires internet access because scikit-learn downloads the dataset.
 The download is cached locally for later runs.
+
+Training is optional for predictions because `models/house_price_model.joblib`
+is included in the repository.
 
 ## Results
 
