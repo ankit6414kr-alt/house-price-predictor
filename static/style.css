@@ -51,41 +51,21 @@ h1 {
   line-height: 1.6;
 }
 
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+.model-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
 }
 
-.summary-grid article {
-  padding: 22px;
-  border: 1px solid rgba(24, 48, 43, 0.08);
-  border-radius: 18px;
+.model-facts span {
+  padding: 8px 12px;
+  border: 1px solid rgba(8, 112, 90, 0.16);
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
-}
-
-.summary-number {
-  display: inline-grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: #08705a;
-  color: #fff;
-  font-weight: 800;
-}
-
-.summary-grid h2 {
-  margin: 14px 0 6px;
-  font-size: 1.05rem;
-}
-
-.summary-grid p {
-  margin: 0;
-  color: #5d746f;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  color: #4b6660;
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 .card {
@@ -114,6 +94,36 @@ h1 {
   margin: 0;
   color: #66807a;
   line-height: 1.5;
+}
+
+.example-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: -8px 0 28px;
+}
+
+.example-presets > span {
+  margin-right: 3px;
+  color: #66807a;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.example-presets button {
+  width: auto;
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid #bfd0cb;
+  background: #fff;
+  color: #08705a;
+  font-size: 0.86rem;
+}
+
+.example-presets button:hover {
+  border-color: #08705a;
+  background: #e0f4ed;
 }
 
 .form-grid {
@@ -172,6 +182,13 @@ button:disabled {
   opacity: 0.65;
 }
 
+.loading-message {
+  margin: 12px 0 0;
+  color: #4b6660;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
 .result {
   margin-top: 26px;
   padding: 22px;
@@ -213,10 +230,6 @@ button:disabled {
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .summary-grid {
     grid-template-columns: 1fr;
   }
 

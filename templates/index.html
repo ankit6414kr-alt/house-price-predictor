@@ -17,23 +17,11 @@
         </p>
       </section>
 
-      <section class="summary-grid" aria-label="Project summary">
-        <article>
-          <span class="summary-number">8</span>
-          <h2>Input features</h2>
-          <p>Income, house age, rooms, bedrooms, population, occupancy, and location.</p>
-        </article>
-        <article>
-          <span class="summary-number">2</span>
-          <h2>Models compared</h2>
-          <p>Linear regression and random forest are tested before the best model is saved.</p>
-        </article>
-        <article>
-          <span class="summary-number">1</span>
-          <h2>Instant estimate</h2>
-          <p>The Flask API sends your values to the trained model and returns a dollar estimate.</p>
-        </article>
-      </section>
+      <p class="model-facts" aria-label="Model facts">
+        <span>Random forest</span>
+        <span>R² 0.804</span>
+        <span>1990 California census data</span>
+      </p>
 
       <section class="card">
         <div class="card-heading">
@@ -42,6 +30,12 @@
             <h2>Build your estimate</h2>
           </div>
           <p>Use realistic census-block values for a more useful prediction.</p>
+        </div>
+        <div class="example-presets" aria-label="Example locations">
+          <span>Try an example</span>
+          <button type="button" data-preset="bay-area">Bay Area</button>
+          <button type="button" data-preset="los-angeles">Los Angeles</button>
+          <button type="button" data-preset="central-valley">Central Valley</button>
         </div>
         <form id="prediction-form">
           <div class="form-grid">
@@ -87,15 +81,17 @@
             </label>
           </div>
 
-          <button id="submit-button" type="submit">
-            <span>Predict house value</span>
-          </button>
+          <button id="submit-button" type="submit">Predict house value</button>
+          <p id="loading-message" class="loading-message" role="status" hidden>
+            Waking the server—this can take up to a minute.
+          </p>
         </form>
 
         <div id="result" class="result" role="status" aria-live="polite" hidden>
           <span>Estimated median value</span>
           <strong id="prediction-value"></strong>
-          <small>Estimate based on the trained California housing model</small>
+          <small>Typical error: about ±$50,600</small>
+          <small>Estimate based on 1990 California census data</small>
         </div>
         <p id="error" class="error" role="alert" hidden></p>
       </section>

@@ -37,6 +37,8 @@ def test_frontend_page_loads():
 
     assert response.status_code == 200
     assert b"Estimate a California house value" in response.data
+    assert b"Bay Area" in response.data
+    assert b"Typical error: about" in response.data
 
 
 @pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
