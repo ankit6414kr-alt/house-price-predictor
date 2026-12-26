@@ -7,7 +7,7 @@ values from census data.
 
 ## Live demo
 
-[Deploy the app on Render](https://dashboard.render.com/blueprint/new?repo=https://github.com/ankit6414kr-alt/house-price-predictor)
+[Try the live app](https://house-price-predictor-b1v5.onrender.com)
 
 ## What it does
 
