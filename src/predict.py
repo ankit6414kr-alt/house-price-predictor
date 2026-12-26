@@ -29,15 +29,15 @@ def build_feature_row(values: Dict[str, float], feature_names: list[str]) -> pd.
     return pd.DataFrame([[values[name] for name in feature_names]], columns=feature_names)
 
 
-@lru_cache(maxsize=None)
-def load_model(model_path: Path) -> Dict[str, object]:
-    """Load and cache a model bundle by path."""
+@lru_cache(maxsize=4)
+def load_model(model_path: Path, modified_ns: int = 0) -> Dict[str, object]:
+    """Load a model bundle; reload if the file changes."""
     return joblib.load(model_path)
 
 
 def predict_house(values: Dict[str, float], model_path: Path) -> float:
     """Use a cached model bundle and return a predicted dollar value."""
-    bundle = load_model(model_path)
+    bundle = load_model(model_path, model_path.stat().st_mtime_ns)
     features = build_feature_row(values, bundle["feature_names"])
     predicted_units = float(bundle["model"].predict(features)[0])
     return predicted_units * 100_000

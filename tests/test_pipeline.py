@@ -97,3 +97,24 @@ def test_load_model_caches_by_path(monkeypatch, tmp_path):
     assert load_model(model_path) == {"model": "cached"}
     assert calls == [model_path]
 
+
+def test_load_model_reloads_when_file_changes(monkeypatch, tmp_path):
+    calls = []
+    model_path = tmp_path / "model.joblib"
+    model_path.write_bytes(b"model")
+
+    def fake_load(path):
+        calls.append(path)
+        return {"model": len(calls)}
+
+    monkeypatch.setattr("src.predict.joblib.load", fake_load)
+    load_model.cache_clear()
+
+    first = load_model(model_path, model_path.stat().st_mtime_ns)
+    model_path.write_bytes(b"updated")
+    second = load_model(model_path, model_path.stat().st_mtime_ns)
+
+    assert first == {"model": 1}
+    assert second == {"model": 2}
+    assert calls == [model_path, model_path]
+
